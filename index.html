@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mirror — A Reversible Programming Language</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ── NAV ────────────────────────────────────────────────────────────── -->
+  <nav>
+    <div class="nav-inner">
+      <span class="nav-logo">⟨mirror⟩</span>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#syntax">Syntax</a>
+        <a href="#examples">Examples</a>
+        <a href="#install">Install</a>
+        <a href="https://github.com/Dhruv01211/mirror-lang" target="_blank" class="btn-ghost">GitHub ↗</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ── HERO ───────────────────────────────────────────────────────────── -->
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="badge">CS 420 · Programming Languages · SDSU</div>
+      <h1 class="hero-title">Mirror</h1>
+      <p class="hero-tagline">Every program has a reflection.</p>
+      <p class="hero-sub">
+        A reversible programming language built on <strong>bijective computation</strong>.
+        Write <code>encrypt(x)</code> once — the compiler gives you
+        <code>decrypt(x)</code> for free.
+      </p>
+      <div class="hero-actions">
+        <a href="#examples" class="btn-primary">See Examples</a>
+        <a href="https://github.com/Dhruv01211/mirror-lang" target="_blank" class="btn-outline">View on GitHub</a>
+      </div>
+    </div>
+    <div class="hero-code">
+<pre><code><span class="kw">bij</span> <span class="fn">caesar</span>(msg: String, shift: Int) -&gt; String {
+    msg.shift(shift)
+}
+
+<span class="kw">let</span> secret   = caesar(<span class="str">"hello world"</span>, <span class="num">7</span>)
+<span class="cm">// "olssv dvysk"</span>
+
+<span class="kw">let</span> revealed = <span class="op">~</span>caesar(secret, <span class="num">7</span>)
+<span class="cm">// "hello world" — guaranteed</span></code></pre>
+    </div>
+  </header>
+
+  <!-- ── ABOUT ──────────────────────────────────────────────────────────── -->
+  <section id="about" class="section">
+    <div class="container">
+      <h2 class="section-title">What is Mirror?</h2>
+      <p class="section-intro">
+        In conventional languages, paired functions like encode/decode and
+        parse/print are written <em>twice</em> by hand and drift apart over time.
+        Mirror makes this class of bug <strong>structurally impossible</strong>.
+      </p>
+      <div class="cards">
+        <div class="card">
+          <div class="card-icon">⇄</div>
+          <h3>Inverse-by-Construction</h3>
+          <p>Declare a function with <code>bij</code>. The compiler derives its
+            inverse automatically — no duplicate code, no drift.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">~</div>
+          <h3>The ~ Operator</h3>
+          <p>Call any bijective function in reverse with <code>~func(x)</code>.
+            The compiler guarantees correctness at the type level.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">⏪</div>
+          <h3>Time-Travel Debugging</h3>
+          <p>Every program is natively reversible. Step backwards through any
+            execution — built into the language, not a library.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">⚛</div>
+          <h3>Quantum-Ready</h3>
+          <p>Quantum gates are inherently unitary (reversible). Mirror's
+            <code>mirror::quantum</code> module maps naturally to gate-based circuits.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── SYNTAX ─────────────────────────────────────────────────────────── -->
+  <section id="syntax" class="section section-dark">
+    <div class="container">
+      <h2 class="section-title">Syntax at a Glance</h2>
+      <div class="syntax-grid">
+
+        <div class="syntax-block">
+          <h3>Bijective Functions</h3>
+          <pre><code><span class="cm">// Declare with 'bij' instead of 'fn'</span>
+<span class="kw">bij</span> <span class="fn">shift_cipher</span>(text: String, key: Int) -&gt; String {
+    text.shift(key)
+}
+
+<span class="kw">let</span> encoded = shift_cipher(<span class="str">"mirror"</span>, <span class="num">3</span>)
+<span class="kw">let</span> decoded = <span class="op">~</span>shift_cipher(encoded, <span class="num">3</span>)
+<span class="cm">// decoded == "mirror", always</span></code></pre>
+        </div>
+
+        <div class="syntax-block">
+          <h3>Variables &amp; Bindings</h3>
+          <pre><code><span class="kw">let</span> pi      = <span class="num">3.14159</span>   <span class="cm">// immutable</span>
+<span class="kw">var</span> counter = <span class="num">0</span>        <span class="cm">// reversibly mutable</span>
+
+<span class="cm">// Tuple destructuring</span>
+<span class="kw">let</span> (a, b) = swap(x, y)</code></pre>
+        </div>
+
+        <div class="syntax-block">
+          <h3>Reversible Loops</h3>
+          <pre><code><span class="kw">bij</span> <span class="fn">rotate</span>(list: [T], n: Int) -&gt; [T] {
+    <span class="kw">for</span> i <span class="kw">in</span> range(<span class="num">0</span>, n) {
+        list = list.rotate_one()
+    }
+    list
+}</code></pre>
+        </div>
+
+        <div class="syntax-block">
+          <h3>Non-Reversible I/O</h3>
+          <pre><code><span class="cm">// Irreversible ops are quarantined in irrev{}</span>
+<span class="cm">// (analogous to Haskell's IO monad)</span>
+<span class="kw">fn</span> <span class="fn">main</span>() {
+    <span class="kw">let</span> result = compute(x)
+    <span class="cm">// print is irrev by nature</span>
+    print(result)
+}</code></pre>
+        </div>
+
+      </div>
+
+      <div class="keyword-table">
+        <h3>Key Language Elements</h3>
+        <table>
+          <thead><tr><th>Element</th><th>Description</th></tr></thead>
+          <tbody>
+            <tr><td><code>bij</code></td><td>Declare a bijective (invertible) function — compiler rejects non-invertible code</td></tr>
+            <tr><td><code>fn</code></td><td>Declare a regular (non-bijective) function for I/O, FizzBuzz, etc.</td></tr>
+            <tr><td><code>~</code></td><td>Invert any <code>bij</code> at the call site — runs the function in reverse</td></tr>
+            <tr><td><code>let</code></td><td>Immutable binding</td></tr>
+            <tr><td><code>var</code></td><td>Reversibly mutable binding (every write is logged)</td></tr>
+            <tr><td><code>for..reverses</code></td><td>Loop that auto-generates its unwinding counterpart</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── EXAMPLES ───────────────────────────────────────────────────────── -->
+  <section id="examples" class="section">
+    <div class="container">
+      <h2 class="section-title">Example Programs</h2>
+
+      <div class="example">
+        <div class="example-label">Program 1 — hello_world.mirror</div>
+        <h3>String Mirror</h3>
+        <p>A bijective string reversal. <code>.reverse()</code> is its own inverse, so <code>~mirror_string</code> recovers the original.</p>
+        <pre><code><span class="kw">bij</span> <span class="fn">mirror_string</span>(text: String) -&gt; String {
+    text.reverse()
+}
+
+<span class="kw">let</span> msg      = <span class="str">"Hello, Mirror World!"</span>
+<span class="kw">let</span> mirrored = mirror_string(msg)     <span class="cm">// "!dlroW rorriM ,olleH"</span>
+<span class="kw">let</span> restored = <span class="op">~</span>mirror_string(mirrored) <span class="cm">// "Hello, Mirror World!"</span></code></pre>
+      </div>
+
+      <div class="example">
+        <div class="example-label">Program 2 — caesar.mirror</div>
+        <h3>Caesar Cipher</h3>
+        <p>One <code>bij</code> definition gives both encryption and decryption. No separate function. No drift.</p>
+        <pre><code><span class="kw">bij</span> <span class="fn">caesar</span>(msg: String, shift: Int) -&gt; String {
+    msg.shift(shift)
+}
+
+<span class="kw">let</span> encrypted = caesar(<span class="str">"hello mirror world"</span>, <span class="num">7</span>)
+<span class="cm">// "olssv tpyyvy dvysk"</span>
+<span class="kw">let</span> decrypted = <span class="op">~</span>caesar(encrypted, <span class="num">7</span>)
+<span class="cm">// "hello mirror world" — guaranteed by compiler</span></code></pre>
+      </div>
+
+      <div class="example">
+        <div class="example-label">Program 3 — swap.mirror</div>
+        <h3>Bijective Swap</h3>
+        <p><code>swap(a, b)</code> returns <code>(b, a)</code>. It is its own inverse — <code>~swap</code> swaps back without any extra code.</p>
+        <pre><code><span class="kw">bij</span> <span class="fn">swap</span>(a: Int, b: Int) -&gt; (Int, Int) {
+    (b, a)
+}
+
+<span class="kw">let</span> (x2, y2) = swap(<span class="num">42</span>, <span class="num">99</span>)      <span class="cm">// (99, 42)</span>
+<span class="kw">let</span> (x3, y3) = <span class="op">~</span>swap(x2, y2)    <span class="cm">// (42, 99) — restored</span></code></pre>
+      </div>
+
+      <div class="example">
+        <div class="example-label">Program 4 (complex) — bank_transfer.mirror</div>
+        <h3>Reversible Banking System</h3>
+        <p>Three bijective operations — deposit, withdraw, transfer — all chained and fully reversed with <code>~</code>. Every balance is perfectly restored.</p>
+        <pre><code><span class="kw">bij</span> <span class="fn">deposit</span>(balance: Int, amount: Int) -&gt; Int {
+    balance + amount
+}
+<span class="kw">bij</span> <span class="fn">transfer</span>(from_bal: Int, to_bal: Int, amount: Int) -&gt; (Int, Int) {
+    (from_bal - amount, to_bal + amount)
+}
+
+<span class="kw">let</span> alice2          = deposit(alice, <span class="num">200</span>)
+<span class="kw">let</span> (alice3, bob2)  = transfer(alice2, bob, <span class="num">300</span>)
+
+<span class="cm">// Full reversal:</span>
+<span class="kw">let</span> (alice4, bob3)  = <span class="op">~</span>transfer(alice3, bob2, <span class="num">300</span>)
+<span class="kw">let</span> alice5          = <span class="op">~</span>deposit(alice4, <span class="num">200</span>)
+<span class="cm">// alice5 == alice — provably</span></code></pre>
+      </div>
+
+      <div class="example">
+        <div class="example-label">Program 5 — fizzbuzz.mirror</div>
+        <h3>FizzBuzz</h3>
+        <p>FizzBuzz uses <code>fn</code> (not <code>bij</code>) because it is not invertible — Mirror keeps the bijective core honest.</p>
+        <pre><code><span class="kw">fn</span> <span class="fn">fizzbuzz</span>(n: Int) {
+    <span class="kw">for</span> i <span class="kw">in</span> range(<span class="num">1</span>, n + <span class="num">1</span>) {
+        <span class="kw">if</span> i mod <span class="num">15</span> == <span class="num">0</span>      { print(<span class="str">"FizzBuzz"</span>) }
+        <span class="kw">else if</span> i mod <span class="num">3</span> == <span class="num">0</span> { print(<span class="str">"Fizz"</span>)     }
+        <span class="kw">else if</span> i mod <span class="num">5</span> == <span class="num">0</span> { print(<span class="str">"Buzz"</span>)     }
+        <span class="kw">else</span>                   { print(str(i))   }
+    }
+}
+
+fizzbuzz(<span class="num">30</span>)</code></pre>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ── INSTALL ─────────────────────────────────────────────────────────── -->
+  <section id="install" class="section section-dark">
+    <div class="container">
+      <h2 class="section-title">Get Started</h2>
+      <p class="section-intro">The Mirror interpreter runs on Python 3.8+. No dependencies.</p>
+
+      <div class="install-steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <h3>Clone the repo</h3>
+            <pre><code>git clone https://github.com/Dhruv01211/mirror-lang.git
+cd mirror-lang</code></pre>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <h3>Run a program</h3>
+            <pre><code>python3 mirror.py programs/caesar.mirror</code></pre>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-body">
+            <h3>Write your own</h3>
+            <pre><code><span class="cm"># my_program.mirror</span>
+<span class="kw">bij</span> <span class="fn">double</span>(x: Int) -&gt; Int { x + x }
+<span class="kw">let</span> result = double(<span class="num">21</span>)        <span class="cm">// 42</span>
+<span class="kw">let</span> back   = <span class="op">~</span>double(result)   <span class="cm">// 21</span>
+print(str(back))</code></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ─────────────────────────────────────────────────────────── -->
+  <footer>
+    <div class="container footer-inner">
+      <span>Mirror Language — CS 420 Final Project · SDSU · Dhruv Ramgiri</span>
+      <a href="https://github.com/Dhruv01211/mirror-lang" target="_blank">GitHub ↗</a>
+    </div>
+  </footer>
+
+</body>
+</html>

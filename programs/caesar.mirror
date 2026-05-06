@@ -1,0 +1,27 @@
+// caesar.mirror
+// Program 2 — Caesar Cipher
+// One bij definition gives both encryption AND decryption.
+// ~caesar runs the same function in reverse — no separate decrypt needed.
+
+bij caesar(msg: String, shift: Int) -> String {
+    msg.shift(shift)
+}
+
+let original  = "hello mirror world"
+let encrypted = caesar(original, 7)
+let decrypted = ~caesar(encrypted, 7)
+
+print("=== Caesar Cipher ===")
+print("Plaintext:  " + original)
+print("Encrypted:  " + encrypted)
+print("Decrypted:  " + decrypted)
+print("")
+
+// Try a different shift
+let secret = caesar("programming languages", 13)
+let reveal = ~caesar(secret, 13)
+
+print("=== ROT-13 ===")
+print("Plaintext:  programming languages")
+print("Encoded:    " + secret)
+print("Decoded:    " + reveal)

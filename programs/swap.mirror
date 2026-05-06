@@ -1,0 +1,23 @@
+// swap.mirror
+// Program 3 — Bijective Swap
+// swap(a, b) returns (b, a). Its own inverse is itself — self-bijective.
+// ~swap simply swaps back, with zero extra code.
+
+bij swap(a: Int, b: Int) -> (Int, Int) {
+    (b, a)
+}
+
+let x = 42
+let y = 99
+
+print("=== Bijective Value Swap ===")
+print("Before swap:  x = " + str(x) + ",  y = " + str(y))
+
+let (x2, y2) = swap(x, y)
+print("After swap:   x = " + str(x2) + ",  y = " + str(y2))
+
+let (x3, y3) = ~swap(x2, y2)
+print("After ~swap:  x = " + str(x3) + ",  y = " + str(y3))
+
+print("")
+print("swap is self-inverse: ~swap(swap(a,b)) == (a,b) always.")

@@ -1,0 +1,101 @@
+// bank_transfer.mirror
+// Complex Program — Reversible Banking System
+//
+// Three bij functions: deposit, withdraw, transfer.
+// Every transaction is run forward, then fully reversed with ~.
+// At the end, all balances return to their exact starting values —
+// provably correct, no reconciliation logic needed.
+
+bij deposit(balance: Int, amount: Int) -> Int {
+    balance + amount
+}
+
+bij withdraw(balance: Int, amount: Int) -> Int {
+    balance - amount
+}
+
+bij transfer(from_bal: Int, to_bal: Int, amount: Int) -> (Int, Int) {
+    (from_bal - amount, to_bal + amount)
+}
+
+let alice   = 1000
+let bob     = 500
+let charlie = 750
+
+print("╔══════════════════════════════════════╗")
+print("║   Mirror Reversible Banking System  ║")
+print("╚══════════════════════════════════════╝")
+print("")
+print("--- Initial Balances ---")
+print("  Alice:   $" + str(alice))
+print("  Bob:     $" + str(bob))
+print("  Charlie: $" + str(charlie))
+print("")
+
+// Step 1: Alice deposits $200
+let alice2 = deposit(alice, 200)
+print("Step 1 — Alice deposits $200:")
+print("  Alice: $" + str(alice2))
+print("")
+
+// Step 2: Transfer $300 from Alice to Bob
+let (alice3, bob2) = transfer(alice2, bob, 300)
+print("Step 2 — Transfer $300: Alice -> Bob:")
+print("  Alice: $" + str(alice3))
+print("  Bob:   $" + str(bob2))
+print("")
+
+// Step 3: Bob withdraws $150
+let bob3 = withdraw(bob2, 150)
+print("Step 3 — Bob withdraws $150:")
+print("  Bob:   $" + str(bob3))
+print("")
+
+// Step 4: Charlie receives $100 from Alice
+let (alice4, charlie2) = transfer(alice3, charlie, 100)
+print("Step 4 — Transfer $100: Alice -> Charlie:")
+print("  Alice:   $" + str(alice4))
+print("  Charlie: $" + str(charlie2))
+print("")
+
+print("--- Ledger After All Transactions ---")
+print("  Alice:   $" + str(alice4))
+print("  Bob:     $" + str(bob3))
+print("  Charlie: $" + str(charlie2))
+print("")
+
+// ══ FULL REVERSAL ══
+print("╔══════════════════════════════════════╗")
+print("║   Reversing All Transactions...     ║")
+print("╚══════════════════════════════════════╝")
+print("")
+
+// Reverse Step 4
+let (alice5, charlie3) = ~transfer(alice4, charlie2, 100)
+print("Reversed Step 4 — Undo Alice->Charlie $100:")
+print("  Alice:   $" + str(alice5))
+print("  Charlie: $" + str(charlie3))
+
+// Reverse Step 3
+let bob4 = ~withdraw(bob3, 150)
+print("Reversed Step 3 — Undo Bob withdrawal $150:")
+print("  Bob:     $" + str(bob4))
+
+// Reverse Step 2
+let (alice6, bob5) = ~transfer(alice5, bob4, 300)
+print("Reversed Step 2 — Undo Alice->Bob $300:")
+print("  Alice:   $" + str(alice6))
+print("  Bob:     $" + str(bob5))
+
+// Reverse Step 1
+let alice7 = ~deposit(alice6, 200)
+print("Reversed Step 1 — Undo Alice deposit $200:")
+print("  Alice:   $" + str(alice7))
+print("")
+
+print("--- Final Balances (should match initial) ---")
+print("  Alice:   $" + str(alice7)   + "  (started: $" + str(alice)   + ")")
+print("  Bob:     $" + str(bob5)     + "  (started: $" + str(bob)     + ")")
+print("  Charlie: $" + str(charlie3) + "  (started: $" + str(charlie) + ")")
+print("")
+print("All transactions reversed. Balances perfectly restored.")

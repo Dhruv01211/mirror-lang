@@ -1,0 +1,21 @@
+// hello_world.mirror
+// Program 1 — Hello World
+// Demonstrates a simple bij function using string reversal.
+// Because .reverse() is self-inverse, ~mirror_string gives back the original.
+
+bij mirror_string(text: String) -> String {
+    text.reverse()
+}
+
+let msg = "Hello, Mirror World!"
+
+print("Original:  " + msg)
+
+let mirrored = mirror_string(msg)
+print("Mirrored:  " + mirrored)
+
+let restored = ~mirror_string(mirrored)
+print("Restored:  " + restored)
+
+print("")
+print("mirror_string is its own inverse — one function, two directions.")
